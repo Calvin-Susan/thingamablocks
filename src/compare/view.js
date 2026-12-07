@@ -325,8 +325,6 @@ function bindPointer( compare ) {
 
 		const finished = 'pointerup' === event.type;
 
-		compare.justDragged = true;
-
 		// "Drag anywhere": a finger tap (no slide) jumps there, like a click.
 		if (
 			finished &&
@@ -351,35 +349,48 @@ function bindPointer( compare ) {
 		target.addEventListener( 'lostpointercapture', onUp );
 	} );
 
-	// A tap or click on the image (not a swipe, not the end of a drag) jumps
-	// the divider there. "click" only fires for a press that didn't scroll.
+	/*
+	 * A tap or click on the image jumps the divider there. It's read from the
+	 * press itself (down, then up nearby, without the browser taking it over
+	 * for a scroll, which sends pointercancel instead of pointerup), not from
+	 * "click", which phones don't always send after a touch.
+	 */
 	if ( 'anywhere' !== config.interaction ) {
 		element.addEventListener( 'pointerdown', ( event ) => {
-			compare.press = { x: event.clientX, y: event.clientY };
-			compare.justDragged = false;
+			compare.press =
+				event.isPrimary && event.button <= 0
+					? {
+							id: event.pointerId,
+							x: event.clientX,
+							y: event.clientY,
+							target: event.target,
+					  }
+					: null;
 		} );
 
-		element.addEventListener( 'click', ( event ) => {
+		element.addEventListener( 'pointercancel', () => {
+			compare.press = null;
+		} );
+
+		element.addEventListener( 'pointerup', ( event ) => {
 			const press = compare.press;
 			compare.press = null;
 
-			if ( compare.justDragged ) {
-				compare.justDragged = false;
-				return;
-			}
-
 			if (
-				event.target === compare.range ||
-				( handle && handle.contains( event.target ) ) ||
-				event.target.closest( 'a, button, input, select, textarea' )
+				! press ||
+				press.id !== event.pointerId ||
+				Math.hypot( event.clientX - press.x, event.clientY - press.y ) >
+					TAP_SLOP
 			) {
 				return;
 			}
 
+			const target = press.target;
+
 			if (
-				press &&
-				Math.hypot( event.clientX - press.x, event.clientY - press.y ) >
-					TAP_SLOP
+				target === compare.range ||
+				( handle && handle.contains( target ) ) ||
+				target.closest?.( 'a, button, input, select, textarea, label' )
 			) {
 				return;
 			}

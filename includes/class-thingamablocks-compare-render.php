@@ -231,11 +231,9 @@ class Thingamablocks_Compare_Render {
 			// Arrow keys always mean "towards the right", on RTL sites too.
 			'dir'            => 'ltr',
 			'hidden'         => 'hidden',
-			/*
-			 * Invisible and click-through, but the size of the handle and on
-			 * the divider: a touch screen reader finds it by exploring there,
-			 * and draws its focus outline around the handle.
-			 */
+			// Invisible and click-through, but the size of the handle and on the
+			// divider: a touch screen reader finds it by exploring there, and
+			// draws its focus outline around the handle.
 			'style'          => 'position:absolute;z-index:3;margin:0;padding:0;border:0;opacity:0;pointer-events:none;-webkit-appearance:none;appearance:none;'
 				. ( $vertical
 					? 'left:0;width:100%;height:2.75rem;top:var(' . self::POSITION_VAR . ');transform:translateY(-50%);'

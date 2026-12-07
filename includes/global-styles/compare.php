@@ -33,17 +33,17 @@ return static function () {
 	);
 
 	return array(
-		'tmb-compare__layer'          => array(
+		'tmb-compare__layer'         => array(
 			'overflow' => 'hidden',
 		),
-		'tmb-compare__image'          => array(
+		'tmb-compare__image'         => array(
 			'display'    => 'block',
 			'width'      => '100%',
 			'height'     => '100%',
 			'objectFit'  => 'cover',
 			'userSelect' => 'none',
 		),
-		'tmb-compare__label'          => array(
+		'tmb-compare__label'         => array(
 			'position'                => 'absolute',
 			'zIndex'                  => '1',
 			'top'                     => '1rem',
@@ -67,14 +67,14 @@ return static function () {
 			'userSelect'              => 'none',
 		),
 		// Bottom right: visible whichever way the divider moves.
-		'tmb-compare__label--after'   => array(
+		'tmb-compare__label--after'  => array(
 			'top'    => 'auto',
 			'left'   => 'auto',
 			'right'  => '1rem',
 			'bottom' => '1rem',
 		),
 		// 44px wide, so it's an easy target however thin the line or small the knob.
-		'tmb-compare__handle'         => array(
+		'tmb-compare__handle'        => array(
 			'display'                                  => 'flex',
 			'alignItems'                               => 'center',
 			'justifyContent'                           => 'center',
@@ -115,7 +115,7 @@ return static function () {
 			),
 		),
 		// Side to side; the handle's vertical rule turns it for top to bottom.
-		'tmb-compare__line'           => array(
+		'tmb-compare__line'          => array(
 			'position'        => 'absolute',
 			'top'             => '0',
 			'bottom'          => '0',
@@ -126,7 +126,7 @@ return static function () {
 			'boxShadow'       => '0 0 0 1px ' . $ring,
 			'pointerEvents'   => 'none',
 		),
-		'tmb-compare__knob'           => array_merge(
+		'tmb-compare__knob'          => array_merge(
 			array(
 				'position'        => 'relative',
 				'display'         => 'flex',
@@ -147,7 +147,7 @@ return static function () {
 			),
 			$round
 		),
-		'tmb-compare__knob--minimal'  => array(
+		'tmb-compare__knob--minimal' => array(
 			'width'  => '1.25rem',
 			'height' => '1.25rem',
 		),
