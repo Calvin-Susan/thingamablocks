@@ -4,7 +4,7 @@
 WordPress plugin by OGAL Web Design (Kyle). Read README.md for the full guide;
 the essentials:
 
-- **What's in it**: eight blocks — Toggle (`thingamablocks/toggle`), Countdown
+- **What's in it**: nine blocks — Toggle (`thingamablocks/toggle`), Countdown
   (`thingamablocks/countdown`), Marquee (`thingamablocks/marquee`), Dropdown
   (`thingamablocks/dropdown`), Breadcrumbs (`thingamablocks/breadcrumbs`),
   Search (`thingamablocks/search`), Table of Contents (`thingamablocks/toc`;
@@ -12,7 +12,13 @@ the essentials:
   switch is on), Share (`thingamablocks/share`; share links for the post
   being viewed / each Query Loop post via `postId` context, Copy link and
   Web Share "Share…"; no tracking, counts or Open Graph output; replaces the
-  separate `ogal/social-share` plugin, no migration) — plus entrance animations added to every
+  separate `ogal/social-share` plugin, no migration), Before & After
+  (`thingamablocks/compare`; two layers + a handle, `data-compare-part`
+  before/after/handle; the server adds a visually hidden native
+  `<input type="range">` as the control and writes the split inline from
+  `--tmb-compare-position`, mirrored in the editor by `CANVAS_CSS` in
+  `src/compare/edit.js`; vertical: the range value is the second image's
+  share, so native "up" moves the divider up) — plus entrance animations added to every
   GenerateBlocks 2 / GB Pro block, image masks (a "Mask" panel on the GB Image
   block, saved as `mask-*` in its GB styles), video backgrounds (Bunny/Vimeo, a
   "Video background" panel on the GB Element block, `data-tmb-video`), FAQ
@@ -23,7 +29,7 @@ the essentials:
   (Element, Text, Shape, Media), styled with GB's own Styles panel. Parts are
   marked in the GB block's `htmlAttributes` (`data-toggle-part`,
   `data-countdown-part` / `data-countdown-unit`, `data-marquee-part`,
-  `data-toc-part`, `data-share-part` (label/list) / `data-share-network`
+  `data-toc-part`, `data-compare-part`, `data-share-part` (label/list) / `data-share-network`
   (x, linkedin, facebook, email, bluesky, threads, reddit, whatsapp, telegram,
   pinterest, copy, native) on Share's GB Text buttons), via a "… part" panel the plugin adds with an `editor.BlockEdit` filter. Animations
   are stored the same way (`data-tmb-animate` etc.). Don't rebuild GB's Styles
@@ -36,7 +42,7 @@ the essentials:
 - **Naming**: blocks `thingamablocks/*`; PHP `thingamablocks_` / `Thingamablocks_`;
   front end `tmb-` (classes, events, storage keys, data attributes) and
   `window.tmbToggle` / `tmbCountdown` / `tmbMarquee` / `tmbDropdown` /
-  `tmbBreadcrumbs` / `tmbToc` / `tmbShare` / `tmbAnimate` / `tmbVideo`, plus data globals PHP prints
+  `tmbBreadcrumbs` / `tmbToc` / `tmbShare` / `tmbCompare` / `tmbAnimate` / `tmbVideo`, plus data globals PHP prints
   as inline script: `window.tmbSpeeds` (only when changed; Dropdown, animations, ToC) and
   `window.tmbVideoHosts`. Text domain `thingamablocks`.
 - **Security**: contributors can save block attributes. Anything reaching a
@@ -61,7 +67,7 @@ the essentials:
   `&[data-active="true"]`, `&[aria-pressed="true"]`, `&[aria-current]` (ToC link, in its own `tmb-toc__link--current` class), `&[data-copied]` (Share's Copy link); a look that needs two
   parts spans two classes (e.g. `tmb-toggle__switch--dark-mode` +
   `tmb-toggle__icon--on`).
-- **Global Styles for layouts** (all eight blocks): classes are named
+- **Global Styles for layouts** (all nine blocks): classes are named
   `tmb-<block>__<part>--<modifier>` (base per part, modifier per layout).
   Don't reuse class names the PHP renderers add themselves
   (`tmb-breadcrumbs__separator` → the template uses `__divider`;
@@ -69,7 +75,7 @@ the essentials:
   `tmb-toc__copy-button` / `__copied` / `__copy-template` / `__status` /
   `__panel` / `__toggle` / `__toggle-wrap` / `__toggle-text` /
   `__toggle-label` / `__toggle-current` / `__title-text`;
-  `tmb-share__copied`, `tmb-share__status`). Defaults live in
+  `tmb-share__copied`, `tmb-share__status`; `tmb-compare__range`). Defaults live in
   `includes/global-styles/{feature}.php` (returns a static function returning
   `array( class => GB styles )`), loaded by
   `Thingamablocks_Global_Styles::defaults()`
@@ -79,8 +85,8 @@ the essentials:
   an atomic lock (`INSERT IGNORE` of `thingamablocks_global_styles_lock`), with
   GB Pro's per-save stylesheet rebuild paused and run once at the end; the
   `thingamablocks_global_styles` option (saved after each class) lists names
-  already handled, so runs resume and deleted classes stay deleted. ~100
-  classes (97: count `includes/global-styles/*.php`), ~20 KB+ raw in GB Pro's site-wide stylesheet; keep additions lean.
+  already handled, so runs resume and deleted classes stay deleted. ~105
+  classes (105: count `includes/global-styles/*.php`), ~20 KB+ raw in GB Pro's site-wide stylesheet; keep additions lean.
   **To add a class** (new block or layout): add it to that block's defaults
   file, base before modifiers, and use it in the template; it's created on
   the next admin load. **Never rely on editing an existing default**: the

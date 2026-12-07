@@ -71,6 +71,12 @@ function thingamablocks_switches() {
 			'type'        => 'block',
 			'needle'      => '<!-- wp:thingamablocks/share ',
 		),
+		'compare'     => array(
+			'label'       => __( 'Before & After', 'thingamablocks' ),
+			'description' => __( 'Two images with a handle that slides between them, for before and after photos.', 'thingamablocks' ),
+			'type'        => 'block',
+			'needle'      => '<!-- wp:thingamablocks/compare ',
+		),
 		'animations'  => array(
 			'label'       => __( 'Entrance animations', 'thingamablocks' ),
 			'description' => __( 'The “Entrance animation” panel on GenerateBlocks blocks.', 'thingamablocks' ),

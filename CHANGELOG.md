@@ -2,6 +2,25 @@
 
 All notable changes to Thingamablocks are listed here.
 
+## Unreleased
+
+### Added
+
+- **Before & After block** (`thingamablocks/compare`): two images on top of each other with a divider people slide to compare them. A settings-only wrapper like the other blocks: the two images (Elements holding a GenerateBlocks Image and a label), the handle (an Element with a line and a knob) and their parts (`data-compare-part="before|after|handle"`, set in a new "Before & After part" panel) are ordinary GenerateBlocks blocks.
+  - Settings: starting position (0–100%), direction (side to side or top to bottom), how it moves (drag the handle, with tap/click to jump; drag anywhere; follow the mouse), a once-only hint animation, and screen-reader names for the slider and both images.
+  - Four starting layouts (Classic, Minimal line, Top to bottom, Hover reveal) with eight new Global Styles classes (`tmb-compare__layer`, `__image`, `__label`, `__label--after`, `__handle`, `__line`, `__knob`, `__knob--minimal`).
+  - Accessible by construction: the server adds a visually hidden native `<input type="range">` (keyboard, and swipe-to-adjust with mobile screen readers) named by the block's label, with `aria-valuetext` such as "Before 60%, After 40%"; the handle is `aria-hidden` and shows the control's keyboard focus (`data-focus-visible`); 44 px handle target; tap-to-jump as a dragging alternative; vertical comparisons get `aria-orientation="vertical"` and ↓/↑ follow the divider; no hint with reduced motion; the control stays hidden without JavaScript.
+  - Fast: the split is laid out by the server in inline styles from one CSS variable (`--tmb-compare-position`), so there's no flash or layout shift and no stylesheet; one ~2 KB (gzipped) script only on pages with the block; moving the divider writes that variable at most once per frame.
+  - Works in carousels and scrolling rows: in "Drag the handle" mode a swipe across the image still scrolls, and the handle's drag doesn't reach the carousel.
+  - `window.tmbCompare.init()` and `window.tmbCompare.set( target, position )`.
+  - A "Before & After" switch under Settings → Thingamablocks.
+  - Editor: Before / Split / After toolbar view, selecting a block inside one image shows that image, warnings for a missing image or handle.
+
+### Tests
+
+- `tests/e2e/compare.spec.js`: the server's markup with JavaScript off, asset loading (script only, no stylesheet), keyboard (arrows, Home, End, focus shown on the handle), dragging the handle (and the drag not reaching an outer listener), tap to jump and a swipe that doesn't, real touch gestures in a scrolling row (swipe scrolls the row, the handle drags, a tap jumps), drag anywhere, follow the mouse, top to bottom, the hint with and without reduced motion, forged attributes and a forged config, a missing layer, every layout's editor validity with the parts and the view switch, and switching the block off.
+- The demo page has a Before & After section (the test photo in black and white and in colour), so the axe scan covers it.
+
 ## 1.2.2 – 2026-11-13
 
 ### Fixed

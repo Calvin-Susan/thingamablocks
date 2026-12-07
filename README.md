@@ -16,6 +16,7 @@ Blocks for [GenerateBlocks](https://wordpress.org/plugins/generateblocks/) 2.x, 
 | [**Search**](#search-block) | `thingamablocks/search` | A search form you style like any other GenerateBlocks blocks, that can search only the content types you choose (just products, just pages…), including an icon that opens a search. |
 | [**Table of Contents**](#table-of-contents-block) | `thingamablocks/toc` | A linked list of the headings in the post or page being viewed, built automatically, that highlights the section being read, folds into a button on phones, and can add copy-link buttons to the headings. |
 | [**Share**](#share-block) | `thingamablocks/share` | Share buttons for the post being viewed (X, LinkedIn, Facebook, email, copy link and more), with each network's icon, and no tracking, third-party scripts or share counts. |
+| [**Before & After**](#before--after-block) | `thingamablocks/compare` | Two images with a handle that slides between them, for before and after photos, side to side or top to bottom, with a real slider control for keyboard and screen reader users. |
 
 Plus [**Entrance animations**](#entrance-animations) for every GenerateBlocks block: an "Entrance animation" panel that fades, slides or zooms a block in when it scrolls into view, or animates the blocks inside it one by one.
 
@@ -25,7 +26,7 @@ And [**Video backgrounds**](#video-backgrounds) for the GenerateBlocks Element b
 
 And [**FAQ schema**](#faq-schema) for the GenerateBlocks Pro Accordion block: an "FAQ schema" panel that tells search engines the accordion is a list of questions and answers (schema.org `FAQPage` structured data), built from the accordion's own text.
 
-All eight blocks sit in the GenerateBlocks category of the inserter, and all work the same way as the Accordion and Tabs blocks in GenerateBlocks Pro: the block itself is a **settings-only wrapper**. Everything you see is a real GenerateBlocks Element, Text, Shape or Media block, styled in the GB Styles panel, with global styles, the same way as the rest of the page. The wrapper only holds behaviour.
+All nine blocks sit in the GenerateBlocks category of the inserter, and all work the same way as the Accordion and Tabs blocks in GenerateBlocks Pro: the block itself is a **settings-only wrapper**. Everything you see is a real GenerateBlocks Element, Text, Shape or Media block, styled in the GB Styles panel, with global styles, the same way as the rest of the page. The wrapper only holds behaviour.
 
 **Requirements:** WordPress 6.6+ (tested up to 7.1), PHP 7.4+, GenerateBlocks 2.0+. Tested with GenerateBlocks 2.4.1 (free) and with GenerateBlocks Pro 2.x on a live site (the showcase page, FAQ schema, Global Styles and design tokens), plus GB Pro 2.8 locally for the starting layouts' classes. FAQ schema needs GenerateBlocks Pro 2.x, since the Accordion block is a Pro block. The blocks' starting layouts get their look from GenerateBlocks Pro Global Styles (see [Starting layouts and Global Styles](#starting-layouts-and-global-styles)): with free GenerateBlocks every block works, but the layouts are unstyled. Everything else works with free GenerateBlocks.
 
@@ -78,6 +79,10 @@ All eight blocks sit in the GenerateBlocks category of the inserter, and all wor
   - [How share parts and styling work](#how-share-parts-and-styling-work)
   - [Share settings](#share-settings)
   - [What each button does](#what-each-button-does)
+- [Before & After block](#before--after-block)
+  - [Before & After quick start](#before--after-quick-start)
+  - [How before & after parts and styling work](#how-before--after-parts-and-styling-work)
+  - [Before & After settings](#before--after-settings)
 - [Entrance animations](#entrance-animations)
   - [Entrance animation recipes](#entrance-animation-recipes)
   - [Entrance animation settings](#entrance-animation-settings)
@@ -1430,6 +1435,158 @@ It isn't in the starting layouts. Add it from **Add a network** – it suits a p
 #### Loading
 
 A few lines of CSS (`viewStyle`) load only on pages with a Share block that shows something (in `<head>` on a post or page whose content uses it); one with nothing to show takes its stylesheet back off the page, unless another Share block uses it. The network buttons need **no script at all**. A small deferred script (`build/share/view.js`) loads only when a block has a **Copy link** or **Share…** button.
+
+---
+
+## Before & After block
+
+Two images on top of each other with a divider people slide to compare them. Use it for:
+
+- **Before and after photos**: home staging, remodels, landscaping, cleaning, retouching, restoration.
+- **Any two states of the same view**: day and night, old and new design, with and without a filter.
+
+Like every Thingamablocks block, it's a settings-only wrapper. The two images, their labels and the handle are ordinary GenerateBlocks Element, Media, Text and Shape blocks, styled in the GB Styles panel.
+
+### Before & After quick start
+
+When you insert a Before & After block you pick a starting layout:
+
+| Layout | What you get | Starts with |
+| --- | --- | --- |
+| **Classic** (default) | A round knob with arrows on a white line, "Before" and "After" labels on the images | Side to side, drag the handle, hint on |
+| **Minimal line** | A thin line with a small dot, no labels | Side to side, drag the handle, hint on |
+| **Top to bottom** | The Classic look, with the divider moving up and down | Top to bottom, drag the handle, hint on |
+| **Hover reveal** | A plain line that follows the mouse, with labels | Side to side, follow the mouse, hint off |
+
+Then pick the two images: select each **Image** block (List View → Before → Image, After → Image) and choose a photo. Give each its own alt text, e.g. "Empty living room before staging" and "The living room staged with a sofa and rug".
+
+> **Use two photos taken from the same spot.** The after image is cut to the size of the before image, so photos with the same shape and framing line up best. If they're different shapes, the after image is cropped to fit (`object-fit: cover`).
+
+> **Editing the image underneath.** The block toolbar has **Before / Split / After**. Selecting a block inside one image also shows that image, so you can click straight into it. The front end always starts at the **Starting position**.
+
+#### Recipe: several before and afters in a scrolling row
+
+1. Put a Before & After block for each project inside your row or carousel (e.g. a GenerateBlocks Element with `display: flex` and `overflow-x: auto`, or a carousel block).
+2. Leave **How it moves** on **Drag the handle**. A swipe across the photo still scrolls the row; only the handle drags, and a tap on the photo jumps the divider there.
+3. Give each one its own **Accessibility → Label**, e.g. "Kirkland living room, before and after staging", so screen reader users can tell them apart.
+4. Keep the **Hint animation** on: each one nudges once as it scrolls into view, so visitors see it moves.
+
+#### Recipe: day and night
+
+1. Insert the **Classic** layout and pick a daytime and a night-time photo.
+2. Change the two labels' text to "Day" and "Night".
+3. Under **Accessibility**, set **First image is called** to "Day" and **Second image is called** to "Night", so screen readers say "Day 60%, Night 40%".
+
+### How before & after parts and styling work
+
+#### Before & After parts
+
+Select a GenerateBlocks Element or Media block directly inside the block and you'll get a **Before & After part** panel with one setting, *This block is*:
+
+| Option | `data-compare-part` value | What it does |
+| --- | --- | --- |
+| Nothing special | *(none)* | Nothing |
+| Before image | `before` | The first image. It sets the block's size. Usually an Element holding an Image and a label. |
+| After image | `after` | The second image, laid over the first and revealed up to the divider. |
+| Handle | `handle` | The divider people drag. Hidden from screen readers: it's a picture of the slider control (see [Accessibility behaviour](#accessibility-behaviour-before-after)). |
+
+The block needs a Before and an After; without both, it shows what's there and adds no control. The sidebar warns you if one is missing, and if there's no handle.
+
+Labels go **inside their own image's Element**, so each one slides out of view with its image. The layouts put "Before" top left and "After" bottom right, so both stay visible whichever way the divider moves.
+
+#### Styling
+
+Style everything in the GB Styles panel. States, set on the handle:
+
+| What | Selector | Notes |
+| --- | --- | --- |
+| Handle while dragged | `&[data-dragging]` | Also on the wrapper (`.tmb-compare[data-dragging]`) |
+| Handle with keyboard focus | `&[data-focus-visible]` | The slider control is invisible, so the handle shows its focus. The layouts ring the knob. |
+| Handle top to bottom | `&[data-orientation="vertical"]` | The layouts turn the line and the arrows with this, so one handle works both ways |
+
+Each part also gets `data-orientation="horizontal"` or `"vertical"`.
+
+What the split depends on isn't in any class: the server writes it into the parts' inline styles (the after layer's `clip-path`, the handle's position, the layers' stacking), all from one CSS variable on the wrapper, `--tmb-compare-position` (e.g. `50%`). So restyling or removing a class can't break it, and the block has no stylesheet of its own.
+
+#### Before & After classes
+
+The starting layouts' [Global Styles](#starting-layouts-and-global-styles):
+
+| Class | Styles | Layouts |
+| --- | --- | --- |
+| `tmb-compare__layer` | Each image's Element (`overflow: hidden`) | All |
+| `tmb-compare__image` | Each image: full size, `object-fit: cover` | All |
+| `tmb-compare__label` | The labels: small white uppercase text on 65% black, top left | Classic, Top to bottom, Hover reveal |
+| `tmb-compare__label--after` | Moves the After label to the bottom right | Same |
+
+The Before label also has `tmb-compare__label--before`, which the plugin doesn't create: it's there so you can style that label on its own by adding the class in Global Styles.
+| `tmb-compare__handle` | The handle: 44 px wide (an easy target), the line's position, the vertical versions (`&[data-orientation="vertical"]…`) and the keyboard focus ring (`&[data-focus-visible]…`) | All |
+| `tmb-compare__line` | The white line with a thin dark edge | All |
+| `tmb-compare__knob` | The round white knob with a dark ring and the arrows | Classic, Top to bottom |
+| `tmb-compare__knob--minimal` | The small dot | Minimal line |
+
+The colours are fixed, not theme colours: they sit on photos, so they shouldn't change with dark mode. The labels are at least 7:1 on any photo, the knob's ring at least 3:1, and the focus ring is a white ring inside a blue one, visible on light and dark photos.
+
+### Before & After settings
+
+Select the Before & After block (the wrapper) to see these in the sidebar. In List View it's labelled **Before & After · Side to side** or **· Top to bottom**.
+
+#### Comparison
+
+| Setting | Attribute | Default | Notes |
+| --- | --- | --- | --- |
+| Starting position | `startPosition` | `50` | Where the divider starts, 0–100%. |
+| Direction | `orientation` | `horizontal` | `horizontal` (side to side: before on the left) or `vertical` (top to bottom: before on top). |
+| How it moves | `interaction` | `handle` | `handle`: drag the handle; a tap or click on the image jumps there. `anywhere`: drag anywhere on the image. `hover`: with a mouse the divider follows the pointer; on touch screens it works like `handle`. |
+| Hint animation | `hint` | `true` | A quick nudge of the divider (about a second) the first time the block is mostly in view. Not for visitors who prefer reduced motion, and not once they've touched it. |
+
+Which **How it moves** to use:
+
+- **Drag the handle** is the safe choice, and the one to use **inside a carousel or scrolling row**: a swipe across the photo scrolls as usual.
+- **Drag anywhere** suits a single large comparison. The page still scrolls the other way (up and down for side to side), but inside a sideways carousel its drag and the carousel's swipe compete.
+- **Follow the mouse** suits a desktop-first showcase. Keyboard and touch work as with the handle.
+
+#### Accessibility
+
+| Setting | Attribute | Default | Notes |
+| --- | --- | --- | --- |
+| Label | `ariaLabel` | `""` | What screen readers call the slider, e.g. "Living room, before and after staging". Empty: "Before and after comparison". |
+| First image is called | `beforeLabel` | `""` | Used in what screen readers say for the position. Empty: "Before". |
+| Second image is called | `afterLabel` | `""` | Empty: "After". |
+
+These are only for screen readers. The visible labels are the Text blocks on the images.
+
+#### Toolbar
+
+- **Before / Split / After** – which image the canvas shows while you edit. Doesn't change any setting.
+
+#### Also supported
+
+- **Advanced → HTML anchor** – printed as the wrapper's `id`; what `window.tmbCompare.set()` takes.
+- **Advanced → Additional CSS class(es)**.
+- **Margin** (block spacing support).
+
+#### How it works
+
+- **The server lays everything out.** The page arrives with the divider already at the starting position, so there's no flash or jump while the script loads. Without JavaScript, people see the split at the starting position.
+- **Moving the divider changes one CSS variable**, at most once per frame while dragging, so it stays smooth on phones.
+- **One small script** (about 2 KB gzipped), only on pages with the block. No stylesheet.
+- **Images can't be dragged off as files** while you move the handle (`draggable="false"`).
+- **The handle stops the drag reaching anything around it**, so a carousel doesn't move while you drag the handle.
+- On **RTL sites**, before stays on the left and the arrow keys keep their direction.
+
+<a id="accessibility-behaviour-before-after"></a>
+
+#### Accessibility behaviour
+
+- **A real slider control.** The server adds a native `<input type="range">` (0–100), hidden visually and drawn as the handle. It's the block's one stop in the tab order. **Arrow keys** move the divider 1%, **Page Up / Page Down** 10%, **Home / End** to either end. On phones, screen reader users swipe up or down to adjust it, which a hand-made slider doesn't support reliably.
+- **What screen readers hear:** the label and the position with the two names, e.g. "Living room, before and after staging, slider, Before 60%, After 40%". Both images' alt text is read as usual (both stay in the page; one is only cut visually).
+- **Top to bottom:** the slider is marked `aria-orientation="vertical"`, and **↓** moves the divider down (more of the before image), **↑** up.
+- **Visible keyboard focus** on the handle (the control itself is invisible), via `data-focus-visible`.
+- **Big targets:** the handle is 44 px across even with a thin line or small dot (WCAG 2.5.8), and tapping or clicking the image is an alternative to dragging (WCAG 2.5.7), as are the keys.
+- **The handle is hidden from screen readers** (`aria-hidden="true"`): it's a picture of the slider, which they already reach.
+- **Reduced motion:** no hint, and a tap jumps straight there instead of gliding.
+- **Without JavaScript** the control stays hidden (it couldn't move anything), so nobody reaches a slider that does nothing.
 
 ---
 

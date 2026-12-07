@@ -1,6 +1,6 @@
 === Thingamablocks ===
 Contributors: ogalweb
-Tags: generateblocks, marquee, countdown timer, dark mode, toggle
+Tags: generateblocks, marquee, countdown timer, before after, toggle
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -12,9 +12,9 @@ A completely unnecessary ultimate add-ons power-pack for GenerateBlocks.
 
 == Description ==
 
-Thingamablocks adds eight blocks to the GenerateBlocks category in the block inserter, plus entrance animations, image masks, video backgrounds and FAQ schema for the GenerateBlocks blocks you already use.
+Thingamablocks adds nine blocks to the GenerateBlocks category in the block inserter, plus entrance animations, image masks, video backgrounds and FAQ schema for the GenerateBlocks blocks you already use.
 
-Like the Accordion and Tabs blocks in GenerateBlocks Pro, each block is a settings-only wrapper. Everything you see (the switch, the numbers, the logos, the button and drawer, the breadcrumb links, the search field, the table of contents, the share buttons) is an ordinary GenerateBlocks Element, Text, Shape or Media block, styled with the GenerateBlocks Styles panel you already know. The wrapper only holds the behaviour, and the server renders the right roles and state before any JavaScript runs.
+Like the Accordion and Tabs blocks in GenerateBlocks Pro, each block is a settings-only wrapper. Everything you see (the switch, the numbers, the logos, the button and drawer, the breadcrumb links, the search field, the table of contents, the share buttons, the before and after images and handle) is an ordinary GenerateBlocks Element, Text, Shape or Media block, styled with the GenerateBlocks Styles panel you already know. The wrapper only holds the behaviour, and the server renders the right roles and state before any JavaScript runs.
 
 Nothing from the plugin loads on pages that don't use it. Each block's small script and CSS load only on pages with that block; image masks and FAQ schema load no script or CSS at all. The one exception is dark mode: once a dark mode toggle is published, a tiny script in `<head>` applies the visitor's choice on every page, so there's no flash of the wrong colours.
 
@@ -51,6 +51,10 @@ A linked list of the headings in the post or page being viewed, built on the ser
 = Share =
 
 Share buttons for the post being viewed: X, LinkedIn, Facebook, Email, Bluesky, Threads, Reddit, WhatsApp, Telegram, Pinterest, Copy link and the device's own share sheet. Each button is a plain link built on the server for the post (each post in a Query Loop), with the network's icon as its GenerateBlocks icon. No tracking, no third-party scripts, no share counts. Three starting layouts (icons, pills, brand-coloured icons); add networks from the sidebar. No script unless you use Copy link or the share sheet button.
+
+= Before & After =
+
+Two images with a handle that slides between them, for before and after photos (or day and night, old and new), side to side or top to bottom. Drag the handle, tap to jump, drag anywhere or follow the mouse, with a once-only hint so visitors see it moves. Keyboard and screen reader users get a real slider control. The split is laid out by the server, so there's no flash, and swiping across it inside a carousel still scrolls.
 
 = Entrance animations =
 
@@ -93,7 +97,7 @@ The plugin zip contains the compiled JavaScript and CSS in `build/`. The human-r
 1. Install and activate GenerateBlocks 2.0 or newer.
 2. Upload the `thingamablocks` folder to `/wp-content/plugins/`, or upload the zip under Plugins → Add New → Upload Plugin.
 3. Activate **Thingamablocks**.
-4. In the block editor, open the inserter and find **Toggle**, **Countdown**, **Marquee**, **Dropdown**, **Breadcrumbs**, **Search**, **Table of Contents** and **Share** in the GenerateBlocks category; each offers a choice of starting layouts. Select any GenerateBlocks block to find the **Entrance animation** panel in its sidebar, a GenerateBlocks Image block to find the **Mask** panel, a GenerateBlocks Element block to find the **Video background** panel, and (with GenerateBlocks Pro) an Accordion block to find the **FAQ schema** panel.
+4. In the block editor, open the inserter and find **Toggle**, **Countdown**, **Marquee**, **Dropdown**, **Breadcrumbs**, **Search**, **Table of Contents**, **Share** and **Before & After** in the GenerateBlocks category; each offers a choice of starting layouts. Select any GenerateBlocks block to find the **Entrance animation** panel in its sidebar, a GenerateBlocks Image block to find the **Mask** panel, a GenerateBlocks Element block to find the **Video background** panel, and (with GenerateBlocks Pro) an Accordion block to find the **FAQ schema** panel.
 5. Optional: under **Settings → Thingamablocks** (also linked from the Plugins screen), switch off any blocks or features you don't need, set what Fast / Normal / Slow mean for dropdowns and entrance animations (Speeds), and add your own Bunny hostnames for video backgrounds.
 
 == Frequently Asked Questions ==

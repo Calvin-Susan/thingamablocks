@@ -1,0 +1,65 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "thingamablocks/compare",
+	"version": "1.0.0",
+	"title": "Before & After",
+	"category": "generateblocks",
+	"description": "Two images on top of each other with a handle that slides between them, built from GenerateBlocks elements.",
+	"keywords": [
+		"before",
+		"after",
+		"compare",
+		"comparison",
+		"slider",
+		"image",
+		"reveal"
+	],
+	"textdomain": "thingamablocks",
+	"attributes": {
+		"startPosition": {
+			"type": "number",
+			"default": 50
+		},
+		"orientation": {
+			"type": "string",
+			"default": "horizontal",
+			"enum": [ "horizontal", "vertical" ]
+		},
+		"interaction": {
+			"type": "string",
+			"default": "handle",
+			"enum": [ "handle", "anywhere", "hover" ]
+		},
+		"hint": {
+			"type": "boolean",
+			"default": true
+		},
+		"beforeLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"afterLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"ariaLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"anchor": {
+			"type": "string"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"className": true,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"viewScript": "file:./view.js"
+}

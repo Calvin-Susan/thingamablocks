@@ -36,6 +36,7 @@ require_once THINGAMABLOCKS_DIR . 'includes/class-thingamablocks-html.php';
 require_once THINGAMABLOCKS_DIR . 'includes/class-thingamablocks-search-render.php';
 require_once THINGAMABLOCKS_DIR . 'includes/class-thingamablocks-toc-render.php';
 require_once THINGAMABLOCKS_DIR . 'includes/class-thingamablocks-share-render.php';
+require_once THINGAMABLOCKS_DIR . 'includes/class-thingamablocks-compare-render.php';
 require_once THINGAMABLOCKS_DIR . 'includes/color-scheme.php';
 require_once THINGAMABLOCKS_DIR . 'includes/animations.php';
 require_once THINGAMABLOCKS_DIR . 'includes/mask.php';
@@ -58,6 +59,7 @@ function thingamablocks_register_blocks() {
 		'search'      => array( 'Thingamablocks_Search_Render', 'render' ),
 		'toc'         => array( 'Thingamablocks_Toc_Render', 'render' ),
 		'share'       => array( 'Thingamablocks_Share_Render', 'render' ),
+		'compare'     => array( 'Thingamablocks_Compare_Render', 'render' ),
 	);
 
 	foreach ( $blocks as $folder => $render ) {

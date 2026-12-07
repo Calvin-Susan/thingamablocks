@@ -46,6 +46,7 @@ test.describe( 'Editor', () => {
 
 		expect( names ).toEqual( [
 			'thingamablocks/breadcrumbs',
+			'thingamablocks/compare',
 			'thingamablocks/countdown',
 			'thingamablocks/dropdown',
 			'thingamablocks/marquee',

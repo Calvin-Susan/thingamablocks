@@ -1,0 +1,16 @@
+// Sidebar helpers. Canvas styling is left to GenerateBlocks (plus the
+// split layout, portalled into the canvas by edit.js).
+
+.tmb-compare-control {
+	margin-top: 16px;
+	margin-bottom: 16px;
+}
+
+.tmb-compare-notice {
+	padding: 16px;
+	border-bottom: 1px solid #e0e0e0;
+
+	.components-notice {
+		margin: 0;
+	}
+}
