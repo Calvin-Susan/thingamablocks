@@ -4,7 +4,7 @@ Tags: generateblocks, marquee, countdown timer, before after, toggle
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -240,6 +240,9 @@ The picker tells you why. The SVG needs a `viewBox` (or a width and height) so i
 
 == Changelog ==
 
+= 1.3.0 =
+* New Before & After block: two images with a handle that slides between them (side to side or top to bottom; drag the handle, tap to jump, drag anywhere or follow the mouse), with a real slider control for keyboard and screen reader users, no stylesheet and no flash, and swipes that still scroll a carousel.
+
 = 1.2.2 =
 * GenerateBlocks Pro Accordions in a Query Loop get unique HTML IDs per loop item, so each question's screen-reader link points at its own answer (no more duplicate IDs).
 
@@ -274,6 +277,9 @@ First public release.
 * Removes its options when deleted.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Adds the Before & After block.
 
 = 1.2.2 =
 Fixes duplicate IDs (and broken screen-reader links) in accordions inside a GenerateBlocks Query Loop.
